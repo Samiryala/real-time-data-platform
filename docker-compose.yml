@@ -1,13 +1,35 @@
 
 services:
+  flink-python:
+    build:
+      context: .
+      dockerfile: docker/flink-python/Dockerfile
+    container_name: flink-python
+    depends_on:
+      - jobmanager
+      - taskmanager
+      - kafka
+    environment:
+      - JOBMANAGER_HOST=jobmanager
+      - JOBMANAGER_PORT=8081
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+    volumes:
+      - ./src:/opt/flink/usrlib/src
+      - ./flink/lib:/opt/flink/usrlib/lib
+    networks:
+      - default
+      - shared-services
   jobmanager:
     image: flink:2.3.0-scala_2.12
     container_name: flink-jobmanager
     ports:
       - "8081:8081"
+      - "6123:6123"
     command: jobmanager
     volumes:
+      - ./src:/opt/flink/usrlib/src
       - ./flink/lib/flink-connector-kafka-5.1.0-2.3.jar:/opt/flink/lib/flink-connector-kafka-5.1.0-2.3.jar
+      - ./flink/lib/kafka-clients-4.2.0.jar:/opt/flink/lib/kafka-clients-4.2.0.jar
     environment:
       - |
         FLINK_PROPERTIES=
@@ -23,7 +45,9 @@ services:
       - jobmanager
     command: taskmanager
     volumes:
+      - ./src:/opt/flink/usrlib/src
       - ./flink/lib/flink-connector-kafka-5.1.0-2.3.jar:/opt/flink/lib/flink-connector-kafka-5.1.0-2.3.jar
+      - ./flink/lib/kafka-clients-4.2.0.jar:/opt/flink/lib/kafka-clients-4.2.0.jar
     environment:
       - |
         FLINK_PROPERTIES=

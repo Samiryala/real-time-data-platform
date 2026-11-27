@@ -1,0 +1,94 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.Python
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+
+# Python package/build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ==============================
+# Environment variables / secrets
+# ==============================
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+secrets/
+credentials/
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Data files
+# ==============================
+data/raw/
+data/interim/
+data/processed/
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+
+# ==============================
+# Flink runtime data
+# ==============================
+checkpoints/
+savepoints/
+flink-checkpoints/
+flink-savepoints/
+
+# ==============================
+# Kafka runtime data
+# ==============================
+kafka-data/
+
+# ==============================
+# SeaweedFS runtime data
+# ==============================
+seaweed-data/
+
+# ==============================
+# Testing / coverage
+# ==============================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# IDEs and operating system
+# ==============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Temporary files
+# ==============================
+*.tmp
+*.temp
+*.bak
+*.swp
