@@ -21,6 +21,7 @@ services:
     networks:
       - default
       - shared-services
+
   jobmanager:
     build:
       context: .
@@ -47,6 +48,28 @@ services:
       context: .
       dockerfile: docker/flink-python/Dockerfile
     container_name: flink-taskmanager
+    depends_on:
+      - jobmanager
+    command: taskmanager
+    volumes:
+      - ./src:/opt/flink/usrlib/src
+      - ./flink/lib/flink-connector-kafka-5.1.0-2.3.jar:/opt/flink/lib/flink-connector-kafka-5.1.0-2.3.jar
+      - ./flink/lib/kafka-clients-4.2.0.jar:/opt/flink/lib/kafka-clients-4.2.0.jar
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 2
+        python.executable: /usr/bin/python3
+    networks:
+      - default
+      - shared-services
+
+  taskmanager-v2:
+    build:
+      context: .
+      dockerfile: docker/flink-python/Dockerfile
+    container_name: flink-taskmanager-v2
     depends_on:
       - jobmanager
     command: taskmanager
