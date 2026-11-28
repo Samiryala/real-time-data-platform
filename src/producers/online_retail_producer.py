@@ -147,4 +147,4 @@ class OnlineRetailProducer:
 
 if __name__ == "__main__":
     producer = OnlineRetailProducer(events_per_second=10)
-    producer.start(max_events=20)
+    producer.start(max_events=1000)
